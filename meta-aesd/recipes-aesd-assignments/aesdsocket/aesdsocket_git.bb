@@ -8,7 +8,7 @@ SRC_URI = "git://git@github.com/cu-ecen-aeld/assignments-3-and-later-MacPiper;pr
 
 PV = "1.0+git${SRCPV}"
 # TODO [DONE]: set to reference a specific commit hash in your assignment repo
-SRCREV = "949986ba1d00042ffc16d8c27406593cf253bcc7"
+SRCREV = "a7f9a72d325cfcf4c9cedab230c2c59eebfe8880"
 
 # TODO: Add the aesdsocket application and any other files you will install in do_install below
 # See https://github.com/openembedded/openembedded-core/blob/wrynose/meta/conf/bitbake.conf for path prefixes like ${bindir}
@@ -47,5 +47,5 @@ do_install () {
 	install -d ${D}${bindir}
 	install -m 0755 ${S}/server/aesdsocket ${D}${bindir}/
 	install -d ${D}${sysconfdir}/init.d
-	install -m 0755 ${S}/server/aesdsocket-start-stop ${D}${sysconfdir}/init.d	
+	install -m 0755 ${S}/server/aesdsocket-start-stop ${D}${sysconfdir}/init.d
 }
