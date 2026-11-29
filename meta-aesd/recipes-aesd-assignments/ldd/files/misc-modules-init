@@ -1,0 +1,21 @@
+#!/bin/sh
+
+PATH=/sbin:/usr/sbin:/bin:/usr/bin
+status=0
+
+case "$1" in
+    start)
+        module_load faulty || status=$?
+        module_load hello || status=$?
+        ;;
+    stop)
+        module_unload hello || status=$?
+        module_unload faulty || status=$?
+        ;;
+    *)
+        echo "Usage: $0 {start|stop}" >&2
+        exit 1
+        ;;
+esac
+
+exit "$status"

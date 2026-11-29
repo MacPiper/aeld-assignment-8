@@ -1,0 +1,16 @@
+#!/bin/sh
+
+PATH=/sbin:/usr/sbin:/bin:/usr/bin
+
+case "$1" in
+    start)
+        exec scull_load
+        ;;
+    stop)
+        exec scull_unload
+        ;;
+    *)
+        echo "Usage: $0 {start|stop}" >&2
+        exit 1
+        ;;
+esac

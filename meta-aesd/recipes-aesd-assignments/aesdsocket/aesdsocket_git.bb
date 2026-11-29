@@ -1,19 +1,10 @@
-# See https://git.yoctoproject.org/poky/tree/meta/files/common-licenses
-LICENSE = "MIT"
-LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/MIT;md5=0835ade698e0bcf8506ecda2f7b4f302"
-
-# TODO [DONE]: Set this  with the path to your assignments repo.  Use https protocol and a public
-# repo, or see assignment instructions for use with ssh keys
-SRC_URI = "git://git@github.com/cu-ecen-aeld/assignments-3-and-later-MacPiper;protocol=ssh;branch=main"
-
-PV = "1.0+git${SRCPV}"
-# TODO [DONE]: set to reference a specific commit hash in your assignment repo
-SRCREV = "a7f9a72d325cfcf4c9cedab230c2c59eebfe8880"
+require ../aesd-common.inc
 
 # TODO: Add the aesdsocket application and any other files you will install in do_install below
 # See https://github.com/openembedded/openembedded-core/blob/wrynose/meta/conf/bitbake.conf for path prefixes like ${bindir}
 # or ${sysconfdir}"
 FILES:${PN} += "${bindir}/aesdsocket"
+RDEPENDS:${PN} += "aesd-char-driver"
 
 # TODO: customize these as necessary for any libraries you need for your application
 TARGET_LDFLAGS += "-pthread -lrt"
@@ -32,7 +23,6 @@ do_compile () {
 
 #TODO: add initscript necessary changes here
 inherit update-rc.d
-INITSCRIPT_PACKAGES = "${PN}"
 INITSCRIPT_NAME:${PN} = "aesdsocket-start-stop"
 
 do_install () {
