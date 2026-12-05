@@ -25,9 +25,17 @@ set +e
 if [ -f conf/assignment.txt ]; then
     # This is just one example of how you could find an associated assignment
     assignment=`cat conf/assignment.txt`
-    if [ -f ./assignment-autotest/test/${assignment}/assignment-test.sh ]; then
+    assignment_script="./assignment-autotest/test/${assignment}/assignment-test.sh"
+    if [[ ${1:-} == --kmemleak ]]; then
+        if [[ ${assignment} != assignment8-yocto ]]; then
+            echo "--kmemleak is supported for assignment8-yocto"
+            exit 1
+        fi
+        assignment_script=./test/assignment8-yocto-kmemleak.sh
+    fi
+    if [ -f "$assignment_script" ]; then
         echo "Executing assignment test script"
-        ./assignment-autotest/test/${assignment}/assignment-test.sh $test_dir
+        "$assignment_script" "$test_dir"
         rc=$?
         if [ $rc -eq 0 ]; then
             echo "Test of assignment ${assignment} complete with success"
